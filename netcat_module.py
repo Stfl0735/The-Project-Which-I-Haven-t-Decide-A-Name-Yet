@@ -36,7 +36,7 @@ def nc_connect(host,port):
         mysock.connect((host,port))
         nc_io_loop(mysock)
     except OSError as e:
-        raise SystemExit(f"Connection Failed{e.strerror}")
+        raise SystemExit(f"Connection Failed: {e.strerror}")
     finally:
         mysock.close()
 def  nc_listen(port, host="0.0.0.0"):
