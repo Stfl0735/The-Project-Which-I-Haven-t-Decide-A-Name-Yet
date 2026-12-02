@@ -3,7 +3,7 @@ import socket
 TOUT_MS = [300,100,50,20,10,5]
 
 
-def tcp_connect_scanner(hostaddr="",ports=[0],tout_val=3):
+def tcp_connect_scanner(hostaddr, ports, tout_val=3):
         timeout = TOUT_MS[tout_val]/1000
         results = {}
         for port in ports:
@@ -20,11 +20,11 @@ def tcp_connect_scanner(hostaddr="",ports=[0],tout_val=3):
                  results[port] = f"error ({o.strerror})"
             finally:     
                  mysock.close()
-                 print(f"{port}:{results[port]}")
+            print(f"{port}:{results[port]}")
         return results
         
                   
-def list_creator(minval=0,maxval=65535):
+def list_creator(minval=1,maxval=65535):
     mylist = [x for x in range(minval,maxval + 1)]
     return mylist
           
